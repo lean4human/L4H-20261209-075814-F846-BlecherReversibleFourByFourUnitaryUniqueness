@@ -24,6 +24,30 @@
           "value": "例 5.2 在 M₄(ℂ) 中构造了一个非交换可逆代数。该猜想问这两个条件能否把代数确定到酉共轭为止。"
         }
       },
+      "review": {
+        "boundary_cases": "The additional Lean block level zero is automatic. Zero and commutative subalgebras fail the noncommutativity hypothesis. The size of the representation is positive and independent of the block level.",
+        "correspondence": {
+          "conclusion": "There is a unitary Q with Q* B Q equal to the displayed CAR algebra A. The Lean membership biconditional expresses this equality by invertibility of unitary conjugation.",
+          "correspondence": "The finite representation implies Blecher's definition by restriction to B, using level one for injectivity. Conversely I(B) is finite dimensional by the TRO description in §§2 and 4. Its finite matrix realization and Lemma 4.1 applied to the reversed algebra give a completely isometric finite matrix representation, whose linear map extends by a complement.",
+          "definitions": "The paper uses unchanged matrix norms for the reversed product in §1 and defines complete isometry in §2. Example 5.2 gives the two CAR generators and their complex span with UV on p. 12.",
+          "hypotheses": "B is a multiplicatively closed complex linear subspace of M₄(ℂ), has two elements with distinct products in opposite orders, and admits an operator algebra representation of its reversed multiplication preserving every matrix norm.",
+          "reviewer": "site-review-gUSsxWw3_M8hPgLg9Vnf_qPtDObS7sXJ5m5nz6Cwsf4",
+          "scope": "The registered statement covers the complex four by four uniqueness conjecture. Example 5.4 and Example 5.5 have separate questions about symmetry and the existence of a nonzero anticommuting product.",
+          "source_statement": "David P. Blecher, arXiv:2509.17673v2, §5, Example 5.2, last paragraph on p. 13, conjectures uniqueness of the displayed noncommutative reversible four by four matrix algebra up to unitary equivalence."
+        },
+        "dependencies": "Blecher's §§1–2, Lemma 4.1 and Example 5.2 establish the interpretation. The frozen Lean file imports Mathlib.Analysis.CStarAlgebra.Matrix and uses the scoped Euclidean operator norm.",
+        "domains": "The ambient algebra is M₄(ℂ) with its standard action on ℂ⁴. The variables range over its complex subspaces without a unit assumption, positive representation sizes m and all matrix levels.",
+        "evidence": {
+          "audit_sha256": "9976ee6b46c94e8812b00126fe5bcab1722aea6f23cbf7da7da41d3c5aebd582",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe680a82ec8770a103e3bcafc798a114fcc9b240470c2f3673d0e74986525286"
+        },
+        "nonvacuity": "The displayed CAR algebra satisfies the antecedents. Its generators have products −e₁₄ and e₁₄ in opposite orders, and negative identity implements its reversed product at every block size.",
+        "preparer": "site-publication-f4568730688cca5703d28bb31949496aeff5d297",
+        "reviewer": "site-review-gUSsxWw3_M8hPgLg9Vnf_qPtDObS7sXJ5m5nz6Cwsf4",
+        "source_sha256": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e",
+        "target_digest": "368269af97f06808e3f5ae13df803bce5261de865eadde7c4595b6a2b8bec12d"
+      },
       "source": {
         "authors": [
           "David P. Blecher"
@@ -34,7 +58,7 @@
         "revision": "f4568730688cca5703d28bb31949496aeff5d297",
         "sha256": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "368269af97f06808e3f5ae13df803bce5261de865eadde7c4595b6a2b8bec12d"
     }
   }
