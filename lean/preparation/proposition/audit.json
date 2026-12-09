@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero subspace satisfies this closure predicate. Subspaces with or without an identity are both expressible.",
+      "clause": "matrix-subalgebra",
+      "conclusion": "The product x * y lies in the same subspace. This is the full subalgebra condition because every finite dimensional subspace is closed.",
+      "definitions": "Submodule over ℂ supplies the complex linear structure. The predicate adds closure under ordinary matrix multiplication.",
+      "dependencies": "The algebra and field conventions come from §§1–2 and Example 5.2. Lean uses Mathlib matrix multiplication on Fin 4.",
+      "hypotheses": "The two operands must both lie in b. The ambient matrices act on ℂ⁴ with the standard Hermitian inner product.",
+      "nonvacuity": "In Blecher's example U² = V² = 0 and UV and VU are opposite multiples of e₁₄. Products involving e₁₄ vanish, so its span with U and V is closed.",
+      "quantifiers": "The target ranges over every complex submodule of the four by four complex matrices. Closure ranges over both elements independently.",
+      "scope_and_credit": "Blecher considers nonunital operator algebras and takes the displayed span inside M₄. This registration uses the complex case of that setup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero algebra and every commutative subalgebra fail this hypothesis, including all one dimensional subalgebras.",
+      "clause": "noncommutativity",
+      "conclusion": "A single pair with distinct products establishes precisely the noncommutativity required by the conjecture.",
+      "definitions": "The test compares xy and yx as matrices with complex entries using ordinary multiplication.",
+      "dependencies": "Example 5.2, p. 12, explicitly detects noncommutativity by the inequality UV ≠ VU.",
+      "hypotheses": "Each witness is constrained by membership in b. The ambient algebra's own noncommutativity is immaterial.",
+      "nonvacuity": "Blecher's displayed U and V give UV = −e₁₄ and VU = e₁₄, which are distinct over ℂ.",
+      "quantifiers": "There must exist one pair x and y of matrices belonging to the same candidate b.",
+      "scope_and_credit": "The noncommutativity condition belongs to Blecher's conjecture. Pairwise anticommutation is a property of examples, and the target permits any algebra with a noncommuting pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive matrix size makes the representation finite and nonempty. The norm at level one makes the restriction injective even if the ambient map has a kernel.",
+      "clause": "reversed-product",
+      "conclusion": "Together with the block norm condition, restriction to b is a completely isometric algebra isomorphism from the reversed algebra onto its image.",
+      "definitions": "The product of x and y in the reversed algebra is yx. The equality ρ(yx) = ρ(x)ρ(y) is multiplicativity for that reversed product.",
+      "dependencies": "In the reverse direction, §§2 and 4 give I(b) as a finite sum of rectangular TRO blocks and Lemma 4.1 represents the reversed algebra on a doubled finite Hilbert space. A linear complement extends the resulting b-map.",
+      "hypotheses": "The ambient linear map is tested for multiplicativity only on b. An originally defined linear map on b extends to M₄ by a linear complement.",
+      "nonvacuity": "For Blecher's anticommuting algebra, m = 4 and ρ = −id work because ρ(yx) = −yx = xy = (−x)(−y).",
+      "quantifiers": "For each b, a single positive m and a single complex linear map ρ work for every pair of elements in b and all matrix levels.",
+      "scope_and_credit": "The abstract definition is Blecher's §1 definition with unchanged matrix norms. The finite representation uses the same operator space for b and its reversed product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean also includes n = 0, where each flattened matrix acts on the zero space and both norms are zero. All positive levels remain unrestricted.",
+      "clause": "complete-isometry",
+      "conclusion": "Equality of operator norms at all levels makes ρ restricted to b completely isometric for the original matrix norms.",
+      "definitions": "Matrix.comp flattens the blocks on product indices. The scoped L2Operator norm is the Euclidean operator norm of that flattened matrix.",
+      "dependencies": "Blecher's §2, p. 3, defines entrywise amplification and complete isometry. Mathlib's Matrix.comp and scoped L2Operator implement the two matrices and their norms.",
+      "hypotheses": "Every block entry x i j lies in b. The same map ρ is applied entrywise with unchanged outer indices.",
+      "nonvacuity": "With ρ = −id each flattened image is the negative of the original flattened matrix and has equal norm for all n.",
+      "quantifiers": "For fixed m and ρ, the equality ranges over every natural block size and every square block array whose entries are in b.",
+      "scope_and_credit": "Complete isometry is part of Blecher's reversibility definition. Outer block transposition is the separate symmetry question considered in later examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "UV = −e₁₄ and VU = e₁₄. The source's product display ends with a sign slip involving W = VU, which spans the same line as UV.",
+      "clause": "car-reference-algebra",
+      "conclusion": "Submodule.span ℂ {u, v, u * v} is the concrete CAR algebra A from Example 5.2 with its given embedding.",
+      "definitions": "One-based e₁₃, e₂₄, e₁₂, and e₃₄ become Matrix.single at (0,2), (1,3), (0,1), and (2,3) respectively.",
+      "dependencies": "The definition reads Blecher's displayed U and V on p. 12 using Mathlib matrix units and submodule span.",
+      "hypotheses": "The coefficients in U and V are +1 and −1 exactly as displayed on p. 12, and the third generator is the ordinary product UV.",
+      "nonvacuity": "The supports of U, V and UV show their linear independence, and their span is noncommutative and reversible by anticommutation.",
+      "quantifiers": "The comparison algebra is fixed for all b. Its elements range over all complex linear combinations of the three displayed spanning matrices.",
+      "scope_and_credit": "Blecher supplies the CAR model. TrureTuring supplies a later weighted counterexample in the same ambient matrix algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjugating matrix is allowed to depend on b. The choice q = I realizes the comparison for the CAR algebra itself.",
+      "clause": "unitary-uniqueness",
+      "conclusion": "The membership biconditional gives equality of the conjugated b with the fixed CAR subspace. The target asserts the positive universal conjecture.",
+      "definitions": "Matrix.unitaryGroup supplies a unitary q and matrix star is the conjugate transpose. The map x ↦ q* x q is bijective, with inverse y ↦ q y q*.",
+      "dependencies": "The conjecture is in the last paragraph of Example 5.2 on p. 13. Mathlib's matrix unitary group and matrix star implement the equivalence.",
+      "hypotheses": "The antecedents are exactly multiplicative closure, noncommutativity and reversibility in the ambient four by four complex matrices.",
+      "nonvacuity": "The CAR algebra satisfies all antecedents. The weighted TrureTuring example also satisfies them, and its distinct unitary conjugacy class is the obstruction.",
+      "quantifiers": "Every complex subspace b satisfying the three predicates must admit one unitary q, which then works simultaneously for every ambient matrix x.",
+      "scope_and_credit": "Blecher posed the uniqueness conjecture. The pinned TrureTuring result refutes the same positive proposition by a complex four by four counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe680a82ec8770a103e3bcafc798a114fcc9b240470c2f3673d0e74986525286",
+  "repository": "lean4human/L4H-20261209-075814-F846-BlecherReversibleFourByFourUnitaryUniqueness",
+  "reviewer_operation": "site-review-gUSsxWw3_M8hPgLg9Vnf_qPtDObS7sXJ5m5nz6Cwsf4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the conjecture in the last paragraph of Example 5.2 with the frozen README and each definition and quantified clause in Target.lean. The ambient complex matrices, subalgebra closure, noncommutativity, completely isometric reversed multiplication, displayed CAR algebra, and unitary conjugacy are all preserved. The apparent sign slip in the source's W display leaves the comparison subspace unchanged. The finite representation condition is equivalent on these matrix subalgebras by the finite dimensional injective envelope and Lemma 4.1. The target states the conjecture positively, and the later TrureTuring theorem is a separately credited disproof.",
+  "source_digest": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e",
+  "target_id": "proposition"
+}
