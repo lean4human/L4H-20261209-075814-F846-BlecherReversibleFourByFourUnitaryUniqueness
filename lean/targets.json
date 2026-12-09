@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075814-F846-BlecherReversibleFourByFourUnitaryUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $e_{ij}$ denote the one-based matrix units of $M_4(\\mathbb C)$. Put $U=e_{13}+e_{24}$, $V=e_{12}-e_{34}$ and $A=\\operatorname{span}_{\\mathbb C}\\{U,V,UV\\}$. Is every noncommutative reversible complex matrix subalgebra $B\\subseteq M_4(\\mathbb C)$ unitarily equivalent to $A$? That is, must there be a unitary $Q\\in M_4(\\mathbb C)$ such that $Q^* BQ=A$?",
+          "title": "Blecher’s Example 5.2 conjecture on unitary uniqueness of noncommutative reversible $4\\times4$ matrix algebras",
+          "value": "Example 5.2 constructs a noncommutative reversible algebra in M₄(ℂ). The conjecture asks whether these conditions determine the algebra up to unitary conjugacy."
+        },
+        "zh": {
+          "statement": "设 $e_{ij}$ 为 $M_4(\\mathbb C)$ 中采用从 $1$ 开始编号的矩阵单位。令 $U=e_{13}+e_{24}$、$V=e_{12}-e_{34}$，并令 $A=\\operatorname{span}_{\\mathbb C}\\{U,V,UV\\}$。每个非交换可逆复矩阵子代数 $B\\subseteq M_4(\\mathbb C)$ 都与 $A$ 酉等价吗？即是否必有酉矩阵 $Q\\in M_4(\\mathbb C)$ 使得 $Q^* BQ=A$？",
+          "title": "Blecher 例 5.2 关于非交换可逆 $4\\times4$ 矩阵代数酉等价唯一性的猜想",
+          "value": "例 5.2 在 M₄(ℂ) 中构造了一个非交换可逆代数。该猜想问这两个条件能否把代数确定到酉共轭为止。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David P. Blecher"
+        ],
+        "locator": "§5, Example 5.2, generator matrices on p. 12 and the conjecture in the final paragraph on p. 13. See §1, p. 1 for reversibility.",
+        "path": "README.md",
+        "prior_credit": "David P. Blecher constructed the noncommutative reversible algebra in Example 5.2 and conjectured that it was unique up to unitary equivalence. TrureTuring refuted the conjecture with a second reversible algebra in M₄(ℂ). Its complete isometric antihomomorphism is the negative identity, so the counterexample meets the original operator-algebra definition of reversibility.",
+        "revision": "f4568730688cca5703d28bb31949496aeff5d297",
+        "sha256": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e"
+      },
+      "state": "preparing",
+      "target_digest": "368269af97f06808e3f5ae13df803bce5261de865eadde7c4595b6a2b8bec12d"
+    }
+  }
 }
