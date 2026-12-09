@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$B$ is a complex linear subspace closed under matrix multiplication. No identity is required.",
+      "id": "matrix-subalgebra",
+      "lean_fragment": "def blecherIsMatrixAlgebra (b : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ)) : Prop :=\n  ∀ x ∈ b, ∀ y ∈ b, x * y ∈ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Noncommutativity means that $XY\\ne YX$ for some $X,Y\\in B$.",
+      "id": "noncommutativity",
+      "lean_fragment": "def blecherIsNoncommutative (b : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ)) : Prop :=\n  ∃ x ∈ b, ∃ y ∈ b, x * y ≠ y * x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reversibility means that the reversed product, with the original matrix norms, is completely isometrically representable as an operator algebra. In the Lean target take a positive integer $m$ and a complex-linear map $\\rho:M_4(\\mathbb C)\\to M_m(\\mathbb C)$ whose restriction to $B$ satisfies $\\rho(YX)=\\rho(X)\\rho(Y)$ for all $X,Y\\in B$.",
+      "id": "reversed-product",
+      "lean_fragment": "  ∃ m : ℕ, 0 < m ∧\n    ∃ ρ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ,\n      (∀ x ∈ b, ∀ y ∈ b, ρ (y * x) = ρ x * ρ y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge1$ and every block matrix $[X_{ij}]\\in M_n(B)$ require $\\|[\\rho(X_{ij})]\\|_{\\mathrm{op}}=\\|[X_{ij}]\\|_{\\mathrm{op}}$, with the Euclidean operator norms on the flattened block matrices.",
+      "id": "complete-isometry",
+      "lean_fragment": "      ∀ n (x : Fin n → Fin n → Matrix (Fin 4) (Fin 4) ℂ),\n        (∀ i j, x i j ∈ b) →\n        ‖Matrix.comp _ _ _ _ ℂ (fun i j => ρ (x i j))‖ = ‖Matrix.comp _ _ _ _ ℂ x‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $e_{ij}$ denote the one-based matrix units of $M_4(\\mathbb C)$. Put $U=e_{13}+e_{24}$, $V=e_{12}-e_{34}$ and $A=\\operatorname{span}_{\\mathbb C}\\{U,V,UV\\}$.",
+      "id": "car-reference-algebra",
+      "lean_fragment": "noncomputable def blecherCARAlgebra : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ) :=\n  let u : Matrix (Fin 4) (Fin 4) ℂ := Matrix.single 0 2 1 + Matrix.single 1 3 1\n  let v : Matrix (Fin 4) (Fin 4) ℂ := Matrix.single 0 1 1 - Matrix.single 2 3 1\n  Submodule.span ℂ {u, v, u * v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every noncommutative reversible complex matrix subalgebra $B\\subseteq M_4(\\mathbb C)$ unitarily equivalent to $A$? That is, must there be a unitary $Q\\in M_4(\\mathbb C)$ such that $Q^* BQ=A$?",
+      "id": "unitary-uniqueness",
+      "lean_fragment": "def blecherUnitarilyEquivalent (b c : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ)) : Prop :=\n  ∃ q : Matrix.unitaryGroup (Fin 4) ℂ,\n    ∀ x, x ∈ b ↔ star (q : Matrix (Fin 4) (Fin 4) ℂ) * x * q ∈ c\n\n/-- The unitary uniqueness conjecture in Blecher's Example 5.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ b : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ),\n    blecherIsMatrixAlgebra b → blecherIsNoncommutative b → blecherIsReversible b →\n      blecherUnitarilyEquivalent b blecherCARAlgebra",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4568730688cca5703d28bb31949496aeff5d297",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the positive uniqueness conjecture over complex matrix subalgebras. It makes the reversed multiplication and all the block operator norms explicit.",
+      "credit": "David P. Blecher gives the CAR algebra and formulates the conjecture in Commutativity of operator algebras, arXiv:2509.17673v2, Example 5.2, pp. 12–13. TrureTuring later gives a weighted counterexample in the pinned ReversibleFourByFourNonuniqueness.result.",
+      "motivation": "Example 5.2 produces a noncommutative reversible algebra in M₄(ℂ). The conjecture asks whether the combination of noncommutativity and reversibility specifies a single unitary conjugacy class.",
+      "statement": "Let $e_{ij}$ denote the one-based matrix units of $M_4(\\mathbb C)$. Put $U=e_{13}+e_{24}$, $V=e_{12}-e_{34}$ and $A=\\operatorname{span}_{\\mathbb C}\\{U,V,UV\\}$. Is every noncommutative reversible complex matrix subalgebra $B\\subseteq M_4(\\mathbb C)$ unitarily equivalent to $A$? That is, must there be a unitary $Q\\in M_4(\\mathbb C)$ such that $Q^* BQ=A$?",
+      "title": "Blecher’s Example 5.2 conjecture on unitary uniqueness of noncommutative reversible $4\\times4$ matrix algebras"
+    },
+    "zh": {
+      "contribution": "冻结命题对复矩阵子代数陈述正向唯一性猜想，并显式给出反向乘法与所有块阶数上的算子范数条件。",
+      "credit": "David P. Blecher 在《Commutativity of operator algebras》arXiv:2509.17673v2 第 12–13 页例 5.2 给出 CAR 代数并提出猜想。TrureTuring 在固定的 ReversibleFourByFourNonuniqueness.result 中给出加权反例。",
+      "motivation": "例 5.2 在 M₄(ℂ) 中构造了一个非交换可逆代数。猜想问非交换性和可逆性是否将该代数确定到酉共轭为止。",
+      "statement": "设 $e_{ij}$ 为 $M_4(\\mathbb C)$ 中采用从 $1$ 开始编号的矩阵单位。令 $U=e_{13}+e_{24}$、$V=e_{12}-e_{34}$，并令 $A=\\operatorname{span}_{\\mathbb C}\\{U,V,UV\\}$。每个非交换可逆复矩阵子代数 $B\\subseteq M_4(\\mathbb C)$ 都与 $A$ 酉等价吗？即是否必有酉矩阵 $Q\\in M_4(\\mathbb C)$ 使得 $Q^* BQ=A$？",
+      "title": "Blecher 例 5.2 关于非交换可逆 $4\\times4$ 矩阵代数酉等价唯一性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075814-F846-BlecherReversibleFourByFourUnitaryUniqueness",
+  "review_scope": {
+    "boundary_cases": "The additional Lean block level zero is automatic. Zero and commutative subalgebras fail the noncommutativity hypothesis. The size of the representation is positive and independent of the block level.",
+    "correspondence": {
+      "conclusion": "There is a unitary Q with Q* B Q equal to the displayed CAR algebra A. The Lean membership biconditional expresses this equality by invertibility of unitary conjugation.",
+      "correspondence": "The finite representation implies Blecher's definition by restriction to B, using level one for injectivity. Conversely I(B) is finite dimensional by the TRO description in §§2 and 4. Its finite matrix realization and Lemma 4.1 applied to the reversed algebra give a completely isometric finite matrix representation, whose linear map extends by a complement.",
+      "definitions": "The paper uses unchanged matrix norms for the reversed product in §1 and defines complete isometry in §2. Example 5.2 gives the two CAR generators and their complex span with UV on p. 12.",
+      "hypotheses": "B is a multiplicatively closed complex linear subspace of M₄(ℂ), has two elements with distinct products in opposite orders, and admits an operator algebra representation of its reversed multiplication preserving every matrix norm.",
+      "reviewer": "site-review-gUSsxWw3_M8hPgLg9Vnf_qPtDObS7sXJ5m5nz6Cwsf4",
+      "scope": "The registered statement covers the complex four by four uniqueness conjecture. Example 5.4 and Example 5.5 have separate questions about symmetry and the existence of a nonzero anticommuting product.",
+      "source_statement": "David P. Blecher, arXiv:2509.17673v2, §5, Example 5.2, last paragraph on p. 13, conjectures uniqueness of the displayed noncommutative reversible four by four matrix algebra up to unitary equivalence."
+    },
+    "dependencies": "Blecher's §§1–2, Lemma 4.1 and Example 5.2 establish the interpretation. The frozen Lean file imports Mathlib.Analysis.CStarAlgebra.Matrix and uses the scoped Euclidean operator norm.",
+    "domains": "The ambient algebra is M₄(ℂ) with its standard action on ℂ⁴. The variables range over its complex subspaces without a unit assumption, positive representation sizes m and all matrix levels.",
+    "nonvacuity": "The displayed CAR algebra satisfies the antecedents. Its generators have products −e₁₄ and e₁₄ in opposite orders, and negative identity implements its reversed product at every block size.",
+    "preparer": "site-publication-f4568730688cca5703d28bb31949496aeff5d297",
+    "reviewer": "site-review-gUSsxWw3_M8hPgLg9Vnf_qPtDObS7sXJ5m5nz6Cwsf4",
+    "source_sha256": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e",
+    "target_digest": "368269af97f06808e3f5ae13df803bce5261de865eadde7c4595b6a2b8bec12d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David P. Blecher"
+    ],
+    "locator": "§5, Example 5.2, generator matrices on p. 12 and the conjecture in the final paragraph on p. 13. See §1, p. 1 for reversibility.",
+    "path": "README.md",
+    "prior_credit": "David P. Blecher constructed the noncommutative reversible algebra in Example 5.2 and conjectured that it was unique up to unitary equivalence. TrureTuring refuted the conjecture with a second reversible algebra in M₄(ℂ). Its complete isometric antihomomorphism is the negative identity, so the counterexample meets the original operator-algebra definition of reversibility.",
+    "revision": "f4568730688cca5703d28bb31949496aeff5d297",
+    "sha256": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e"
+  },
+  "source_digest": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e",
+  "sources": {
+    "README.md": {
+      "sha256": "9082a61bcccf32d0b9b653bf41fa79a13f3c49f79108de6d6faf460205452d7e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.Matrix\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- A complex matrix subspace is an algebra if it is closed under multiplication. -/\ndef blecherIsMatrixAlgebra (b : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ)) : Prop :=\n  ∀ x ∈ b, ∀ y ∈ b, x * y ∈ b\n\ndef blecherIsNoncommutative (b : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ)) : Prop :=\n  ∃ x ∈ b, ∃ y ∈ b, x * y ≠ y * x\n\n/-- The reversed product has a finite matrix representation preserving every block operator norm. -/\ndef blecherIsReversible (b : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ)) : Prop :=\n  ∃ m : ℕ, 0 < m ∧\n    ∃ ρ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ,\n      (∀ x ∈ b, ∀ y ∈ b, ρ (y * x) = ρ x * ρ y) ∧\n      ∀ n (x : Fin n → Fin n → Matrix (Fin 4) (Fin 4) ℂ),\n        (∀ i j, x i j ∈ b) →\n        ‖Matrix.comp _ _ _ _ ℂ (fun i j => ρ (x i j))‖ = ‖Matrix.comp _ _ _ _ ℂ x‖\n\n/-- Blecher's Example 5.2 in zero-based matrix indices. -/\nnoncomputable def blecherCARAlgebra : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ) :=\n  let u : Matrix (Fin 4) (Fin 4) ℂ := Matrix.single 0 2 1 + Matrix.single 1 3 1\n  let v : Matrix (Fin 4) (Fin 4) ℂ := Matrix.single 0 1 1 - Matrix.single 2 3 1\n  Submodule.span ℂ {u, v, u * v}\n\ndef blecherUnitarilyEquivalent (b c : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ)) : Prop :=\n  ∃ q : Matrix.unitaryGroup (Fin 4) ℂ,\n    ∀ x, x ∈ b ↔ star (q : Matrix (Fin 4) (Fin 4) ℂ) * x * q ∈ c\n\n/-- The unitary uniqueness conjecture in Blecher's Example 5.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ b : Submodule ℂ (Matrix (Fin 4) (Fin 4) ℂ),\n    blecherIsMatrixAlgebra b → blecherIsNoncommutative b → blecherIsReversible b →\n      blecherUnitarilyEquivalent b blecherCARAlgebra\n",
+    "state": "preparing",
+    "target_digest": "368269af97f06808e3f5ae13df803bce5261de865eadde7c4595b6a2b8bec12d"
+  },
+  "target_id": "proposition"
+}
